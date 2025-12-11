@@ -1,0 +1,114 @@
+version: '3.8'
+
+services:
+  # PostgreSQL for Cliente Service
+  postgres-cliente:
+    image: postgres:15-alpine
+    container_name: postgres-cliente
+    environment:
+      POSTGRES_DB: clientedb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-cliente-data:/var/lib/postgresql/data
+    networks:
+      - microservices-network
+
+  # PostgreSQL for Cuenta Service
+  postgres-cuenta:
+    image: postgres:15-alpine
+    container_name: postgres-cuenta
+    environment:
+      POSTGRES_DB: cuentadb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-cuenta-data:/var/lib/postgresql/data
+    networks:
+      - microservices-network
+
+  # RabbitMQ for async communication
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - microservices-network
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Cliente Microservice
+  cliente-service:
+    build:
+      context: ./cliente-service
+      dockerfile: Dockerfile
+    container_name: cliente-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-cliente:5432/clientedb
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin123
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: guest
+      SPRING_RABBITMQ_PASSWORD: guest
+    ports:
+      - "8081:8081"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres-cliente:
+        condition: service_started
+    networks:
+      - microservices-network
+    restart: on-failure
+
+  # Cuenta Microservice
+  cuenta-service:
+    build:
+      context: ./cuenta-service
+      dockerfile: Dockerfile
+    container_name: cuenta-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-cuenta:5432/cuentadb
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin123
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: guest
+      SPRING_RABBITMQ_PASSWORD: guest
+      CLIENTE_SERVICE_URL: http://cliente-service:8081
+    ports:
+      - "8082:8082"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres-cuenta:
+        condition: service_started
+      cliente-service:
+        condition: service_started
+    networks:
+      - microservices-network
+    restart: on-failure
+
+networks:
+  microservices-network:
+    driver: bridge
+
+volumes:
+  postgres-cliente-data:
+  postgres-cuenta-data:
+  rabbitmq-data:

@@ -1,0 +1,525 @@
+{
+  "info": {
+    "name": "Microservicios Bancarios API",
+    "description": "Colección de endpoints para Cliente Service y Cuenta Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "cliente_service_url",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "cuenta_service_url",
+      "value": "http://localhost:8082",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Cliente Service",
+      "item": [
+        {
+          "name": "Obtener Todos los Clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cliente_service_url}}/api/clientes",
+              "host": ["{{cliente_service_url}}"],
+              "path": ["api", "clientes"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cliente_service_url}}/api/clientes/1",
+              "host": ["{{cliente_service_url}}"],
+              "path": ["api", "clientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Cliente por ClienteId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cliente_service_url}}/api/clientes/by-cliente-id/CLI001",
+              "host": ["{{cliente_service_url}}"],
+              "path": ["api", "clientes", "by-cliente-id", "CLI001"]
+            }
+          }
+        },
+        {
+          "name": "Crear Cliente - Jose Lema",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"CLI001\",\n  \"contrasena\": \"1234\",\n  \"estado\": true,\n  \"persona\": {\n    \"nombre\": \"Jose Lema\",\n    \"genero\": \"Masculino\",\n    \"edad\": 35,\n    \"identificacion\": \"1234567890\",\n    \"direccion\": \"Otavalo sn y principal\",\n    \"telefono\": \"098254785\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{cliente_service_url}}/api/clientes",
+              "host": ["{{cliente_service_url}}"],
+              "path": ["api", "clientes"]
+            }
+          }
+        },
+        {
+          "name": "Crear Cliente - Marianela Montalvo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"CLI002\",\n  \"contrasena\": \"5678\",\n  \"estado\": true,\n  \"persona\": {\n    \"nombre\": \"Marianela Montalvo\",\n    \"genero\": \"Femenino\",\n    \"edad\": 28,\n    \"identificacion\": \"0987654321\",\n    \"direccion\": \"Amazonas y NNUU\",\n    \"telefono\": \"097548965\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{cliente_service_url}}/api/clientes",
+              "host": ["{{cliente_service_url}}"],
+              "path": ["api", "clientes"]
+            }
+          }
+        },
+        {
+          "name": "Crear Cliente - Juan Osorio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"CLI003\",\n  \"contrasena\": \"1245\",\n  \"estado\": true,\n  \"persona\": {\n    \"nombre\": \"Juan Osorio\",\n    \"genero\": \"Masculino\",\n    \"edad\": 42,\n    \"identificacion\": \"1122334455\",\n    \"direccion\": \"13 junio y Equinoccial\",\n    \"telefono\": \"098874587\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{cliente_service_url}}/api/clientes",
+              "host": ["{{cliente_service_url}}"],
+              "path": ["api", "clientes"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"CLI001\",\n  \"contrasena\": \"1234\",\n  \"estado\": true,\n  \"persona\": {\n    \"nombre\": \"Jose Lema Actualizado\",\n    \"genero\": \"Masculino\",\n    \"edad\": 36,\n    \"identificacion\": \"1234567890\",\n    \"direccion\": \"Nueva Dirección 456\",\n    \"telefono\": \"098254785\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{cliente_service_url}}/api/clientes/1",
+              "host": ["{{cliente_service_url}}"],
+              "path": ["api", "clientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Cliente Parcialmente",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": false,\n  \"persona\": {\n    \"telefono\": \"099999999\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{cliente_service_url}}/api/clientes/1",
+              "host": ["{{cliente_service_url}}"],
+              "path": ["api", "clientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{cliente_service_url}}/api/clientes/1",
+              "host": ["{{cliente_service_url}}"],
+              "path": ["api", "clientes", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuenta Service",
+      "item": [
+        {
+          "name": "Obtener Todas las Cuentas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cuenta_service_url}}/api/cuentas",
+              "host": ["{{cuenta_service_url}}"],
+              "path": ["api", "cuentas"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Cuenta por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cuenta_service_url}}/api/cuentas/1",
+              "host": ["{{cuenta_service_url}}"],
+              "path": ["api", "cuentas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Cuentas por ClienteId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cuenta_service_url}}/api/cuentas/cliente/CLI001",
+              "host": ["{{cuenta_service_url}}"],
+              "path": ["api", "cuentas", "cliente", "CLI001"]
+            }
+          }
+        },
+        {
+          "name": "Crear Cuenta - Jose Lema Ahorros",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 2000.00,\n  \"estado\": true,\n  \"clienteId\": \"CLI001\"\n}"
+            },
+            "url": {
+              "raw": "{{cuenta_service_url}}/api/cuentas",
+              "host": ["{{cuenta_service_url}}"],
+              "path": ["api", "cuentas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Cuenta - Marianela Corriente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"225487\",\n  \"tipoCuenta\": \"Corriente\",\n  \"saldoInicial\": 100.00,\n  \"estado\": true,\n  \"clienteId\": \"CLI002\"\n}"
+            },
+            "url": {
+              "raw": "{{cuenta_service_url}}/api/cuentas",
+              "host": ["{{cuenta_service_url}}"],
+              "path": ["api", "cuentas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Cuenta - Juan Ahorros",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"495878\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 0.00,\n  \"estado\": true,\n  \"clienteId\": \"CLI003\"\n}"
+            },
+            "url": {
+              "raw": "{{cuenta_service_url}}/api/cuentas",
+              "host": ["{{cuenta_service_url}}"],
+              "path": ["api", "cuentas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Cuenta - Marianela Ahorros 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"496825\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 540.00,\n  \"estado\": true,\n  \"clienteId\": \"CLI002\"\n}"
+            },
+            "url": {
+              "raw": "{{cuenta_service_url}}/api/cuentas",
+              "host": ["{{cuenta_service_url}}"],
+              "path": ["api", "cuentas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Cuenta - Jose Corriente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"585545\",\n  \"tipoCuenta\": \"Corriente\",\n  \"saldoInicial\": 1000.00,\n  \"estado\": true,\n  \"clienteId\": \"CLI001\"\n}"
+            },
+            "url": {
+              "raw": "{{cuenta_service_url}}/api/cuentas",
+              "host": ["{{cuenta_service_url}}"],
+              "path": ["api", "cuentas"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Cuenta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 2000.00,\n  \"estado\": false,\n  \"clienteId\": \"CLI001\"\n}"
+            },
+            "url": {
+              "raw": "{{cuenta_service_url}}/api/cuentas/1",
+              "host": ["{{cuenta_service_url}}"],
+              "path": ["api", "cuentas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Movimientos",
+          "item": [
+            {
+              "name": "Obtener Todos los Movimientos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cuenta_service_url}}/api/movimientos",
+                  "host": ["{{cuenta_service_url}}"],
+                  "path": ["api", "movimientos"]
+                }
+              }
+            },
+            {
+              "name": "Crear Movimiento - Retiro 575",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 575.00\n}"
+                },
+                "url": {
+                  "raw": "{{cuenta_service_url}}/api/movimientos",
+                  "host": ["{{cuenta_service_url}}"],
+                  "path": ["api", "movimientos"]
+                }
+              }
+            },
+            {
+              "name": "Crear Movimiento - Depósito 600",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroCuenta\": \"225487\",\n  \"tipoMovimiento\": \"Deposito\",\n  \"valor\": 600.00\n}"
+                },
+                "url": {
+                  "raw": "{{cuenta_service_url}}/api/movimientos",
+                  "host": ["{{cuenta_service_url}}"],
+                  "path": ["api", "movimientos"]
+                }
+              }
+            },
+            {
+              "name": "Crear Movimiento - Depósito 150",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroCuenta\": \"495878\",\n  \"tipoMovimiento\": \"Deposito\",\n  \"valor\": 150.00\n}"
+                },
+                "url": {
+                  "raw": "{{cuenta_service_url}}/api/movimientos",
+                  "host": ["{{cuenta_service_url}}"],
+                  "path": ["api", "movimientos"]
+                }
+              }
+            },
+            {
+              "name": "Crear Movimiento - Retiro 540",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroCuenta\": \"496825\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 540.00\n}"
+                },
+                "url": {
+                  "raw": "{{cuenta_service_url}}/api/movimientos",
+                  "host": ["{{cuenta_service_url}}"],
+                  "path": ["api", "movimientos"]
+                }
+              }
+            },
+            {
+              "name": "Crear Movimiento - Saldo Insuficiente",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroCuenta\": \"495878\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 5000.00\n}"
+                },
+                "url": {
+                  "raw": "{{cuenta_service_url}}/api/movimientos",
+                  "host": ["{{cuenta_service_url}}"],
+                  "path": ["api", "movimientos"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reportes",
+          "item": [
+            {
+              "name": "Reporte - Marianela Montalvo",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cuenta_service_url}}/api/reportes?fechaInicio=2024-01-01&fechaFin=2024-12-31&clienteId=CLI002",
+                  "host": ["{{cuenta_service_url}}"],
+                  "path": ["api", "reportes"],
+                  "query": [
+                    {
+                      "key": "fechaInicio",
+                      "value": "2024-01-01"
+                    },
+                    {
+                      "key": "fechaFin",
+                      "value": "2024-12-31"
+                    },
+                    {
+                      "key": "clienteId",
+                      "value": "CLI002"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Reporte - Jose Lema",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cuenta_service_url}}/api/reportes?fechaInicio=2024-02-01&fechaFin=2024-02-28&clienteId=CLI001",
+                  "host": ["{{cuenta_service_url}}"],
+                  "path": ["api", "reportes"],
+                  "query": [
+                    {
+                      "key": "fechaInicio",
+                      "value": "2024-02-01"
+                    },
+                    {
+                      "key": "fechaFin",
+                      "value": "2024-02-28"
+                    },
+                    {
+                      "key": "clienteId",
+                      "value": "CLI001"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
