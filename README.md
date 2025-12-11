@@ -10,7 +10,7 @@ Sistema bancario implementado con arquitectura de microservicios utilizando Java
 
 ### Vista General del Sistema
 
-[./arquitectura.png] 
+![Arquitectura](/arquitectura.png)
 
 ### Componentes Principales
 
