@@ -1,184 +1,182 @@
-# Sistema de Gestión Bancaria - Arquitectura de Microservicios
+# 🏦 Banking Microservices Architecture
 
-## 📋 Descripción
+> Production-grade microservices implementation for banking systems using 
+> Spring Boot, Event-Driven Architecture, and Clean Architecture principles.
 
-Sistema bancario implementado con arquitectura de microservicios utilizando Java Spring Boot. La solución incluye gestión de clientes, cuentas y movimientos con comunicación asíncrona entre servicios.
+[![Java](https://img.shields.io/badge/Java-17-red?logo=openjdk)]
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.1.5-green?logo=spring)]
+[![RabbitMQ](https://img.shields.io/badge/RabbitMQ-3.12-orange?logo=rabbitmq)]
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue?logo=postgresql)]
+[![Docker](https://img.shields.io/badge/Docker-Compose-blue?logo=docker)]
 
-## 🏗️ Arquitectura
+## 🎯 Overview
 
-## 📐 Diagrama de Arquitectura
+Enterprise-grade banking system demonstrating microservices architecture 
+patterns, event-driven communication, and clean architecture principles. 
+Built for scalability, resilience, and maintainability.
 
-### Vista General del Sistema
+### Key Features
 
-![Arquitectura](/arquitectura.png)
+- ✅ **Event-Driven Architecture** with RabbitMQ messaging
+- ✅ **Clean Architecture** with clear separation of concerns
+- ✅ **Database per Service** pattern for data isolation
+- ✅ **Docker-first** deployment strategy
+- ✅ **Comprehensive testing** (Unit + Integration)
+- ✅ **Production-ready** monitoring and health checks
 
-### Componentes Principales
+---
 
-#### Microservicios
-- **Cliente-Service** (:8081): Gestión de Clientes y Personas
-- **Cuenta-Service** (:8082): Gestión de Cuentas, Movimientos y Reportes
+## 🏗️ Architecture
 
-#### Comunicación
-- **Síncrona**: HTTP REST para consultas entre servicios
-- **Asíncrona**: RabbitMQ para eventos de dominio
+### System Overview
 
-#### Bases de Datos
-- **clientedb**: PostgreSQL para Cliente-Service
-- **cuentadb**: PostgreSQL para Cuenta-Service
+![Architecture Diagram](arquitectura.png)
 
-### Flujo de Eventos
+### Microservices
+
+**Client Service** (Port 8081)
+- Manages customer and person entities
+- PostgreSQL database (clientedb)
+- Publishes domain events via RabbitMQ
+- RESTful API for client management
+
+**Account Service** (Port 8082)
+- Manages accounts and transactions
+- PostgreSQL database (cuentadb)
+- Consumes client events
+- Generates account statements and reports
+
+### Communication Patterns
+
+**Synchronous:**
+- HTTP REST for direct queries between services
+
+**Asynchronous:**
+- RabbitMQ for domain events
+- Event-driven updates for data consistency
+
+### Event Flow
 ```
-Cliente-Service                RabbitMQ                Cuenta-Service
-      |                           |                           |
-      |-- CLIENTE_CREADO -------->|                           |
-      |                           |-----> Listener procesa -->|
-      |                           |                           |
-      |-- CLIENTE_ELIMINADO ----->|                           |
-      |                           |-----> Desactiva cuentas ->|
+Client Service          RabbitMQ           Account Service
+      |                    |                      |
+      |-- CLIENT_CREATED ->|                      |
+      |                    |-> Event Listener -->|
+      |                    |                      |
+      |-- CLIENT_DELETED ->|                      |
+      |                    |-> Deactivate Accounts|
 ```
 
-### Microservicios
+---
 
-1. **Cliente-Service** (Puerto 8081)
-    - Gestiona Personas y Clientes
-    - Base de datos: PostgreSQL (clientedb)
-    - Publica eventos de clientes via RabbitMQ
+## 🛠️ Tech Stack
 
-2. **Cuenta-Service** (Puerto 8082)
-    - Gestiona Cuentas y Movimientos
-    - Base de datos: PostgreSQL (cuentadb)
-    - Consume eventos de clientes
-    - Genera reportes de estado de cuenta
+### Backend
+- **Java 17** - Modern Java features
+- **Spring Boot 3.1.5** - Application framework
+- **Spring Data JPA** - Data persistence
+- **Spring Validation** - Input validation
+- **Lombok** - Boilerplate reduction
+- **MapStruct** - Object mapping
 
-### Tecnologías
+### Messaging & Data
+- **RabbitMQ 3.12** - Event-driven messaging
+- **PostgreSQL 15** - Relational database
+- **Flyway** - Database migrations (optional)
 
-- **Java 17**
-- **Spring Boot 3.1.5**
-- **Spring Data JPA**
-- **PostgreSQL 15**
-- **RabbitMQ 3.12**
-- **Docker & Docker Compose**
-- **JUnit 5 & Mockito**
-- **Lombok**
-- **MapStruct**
-- **Spring Validation**
+### DevOps & Testing
+- **Docker & Docker Compose** - Containerization
+- **JUnit 5** - Unit testing
+- **Mockito** - Mocking framework
+- **Jacoco** - Code coverage
+- **Spring Boot Actuator** - Health checks
 
-## 🚀 Inicio Rápido
+---
 
-### Prerrequisitos
+## 🚀 Quick Start
 
-- Docker Desktop instalado
+### Prerequisites
+
+- Docker Desktop
 - Docker Compose
-- Java 17 (solo para desarrollo local)
-- Maven 3.8+ (solo para desarrollo local)
+- (Optional) Java 17 + Maven for local development
 
-### Despliegue con Docker
+### Run with Docker
 
-1. **Clonar el repositorio**
+1. **Clone the repository**
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd microservicios-bancarios
+git clone https://github.com/javiernuma/banking-microservices-architecture.git
+cd banking-microservices-architecture
 ```
 
-2. **Construir y levantar los servicios**
+2. **Start all services**
 ```bash
 docker-compose up --build
 ```
 
-3. **Verificar que los servicios están activos**
+3. **Verify services are running**
 ```bash
-# Cliente Service
+# Client Service
 curl http://localhost:8081/actuator/health
 
-# Cuenta Service
+# Account Service
 curl http://localhost:8082/actuator/health
 
-# RabbitMQ Management Console
-# Abrir en navegador: http://localhost:15672
-# Usuario: guest / Contraseña: guest
+# RabbitMQ Management
+# Open: http://localhost:15672
+# Credentials: guest/guest
 ```
 
-### Detener los servicios
-
+### Stop services
 ```bash
 docker-compose down
 ```
 
-### Limpiar volúmenes (reiniciar bases de datos)
+---
 
-```bash
-docker-compose down -v
-```
+## 📡 API Documentation
 
-## 📊 Base de Datos
+### Client Service (Port 8081)
 
-### Inicialización
+#### Endpoints
 
-El script `BaseDatos.sql` se ejecuta automáticamente al iniciar los contenedores. Incluye:
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/clientes` | List all clients |
+| GET | `/api/clientes/{id}` | Get client by ID |
+| POST | `/api/clientes` | Create new client |
+| PUT | `/api/clientes/{id}` | Update client |
+| DELETE | `/api/clientes/{id}` | Delete client |
 
-- Creación de tablas
-- Índices para optimización
-- Datos de prueba
-- Triggers para auditoría
-
-### Conexión a PostgreSQL
-
-**Cliente DB:**
-```bash
-docker exec -it postgres-cliente psql -U admin -d clientedb
-```
-
-**Cuenta DB:**
-```bash
-docker exec -it postgres-cuenta psql -U admin -d cuentadb
-```
-
-## 🔌 API Endpoints
-
-### Cliente-Service (Puerto 8081)
-
-#### Clientes
-
-- `GET /api/clientes` - Listar todos los clientes
-- `GET /api/clientes/{id}` - Obtener cliente por ID
-- `GET /api/clientes/by-cliente-id/{clienteId}` - Obtener por clienteId
-- `POST /api/clientes` - Crear cliente
-- `PUT /api/clientes/{id}` - Actualizar cliente completo
-- `PATCH /api/clientes/{id}` - Actualizar parcialmente
-- `DELETE /api/clientes/{id}` - Eliminar cliente
-
-#### Ejemplo Request - Crear Cliente
-
+#### Create Client Example
 ```json
 {
-  "clienteId": "CLI004",
-  "contrasena": "password123",
+  "clienteId": "CLI001",
+  "contrasena": "securePassword123",
   "estado": true,
   "persona": {
-    "nombre": "Ana García",
-    "genero": "Femenino",
-    "edad": 30,
-    "identificacion": "9988776655",
-    "direccion": "Av. Principal 123",
-    "telefono": "099123456"
+    "nombre": "John Doe",
+    "genero": "Masculino",
+    "edad": 35,
+    "identificacion": "1234567890",
+    "direccion": "123 Main St",
+    "telefono": "555-0123"
   }
 }
 ```
 
-### Cuenta-Service (Puerto 8082)
+### Account Service (Port 8082)
 
-#### Cuentas
+#### Endpoints
 
-- `GET /api/cuentas` - Listar todas las cuentas
-- `GET /api/cuentas/{id}` - Obtener cuenta por ID
-- `GET /api/cuentas/numero/{numeroCuenta}` - Obtener por número
-- `GET /api/cuentas/cliente/{clienteId}` - Cuentas por cliente
-- `POST /api/cuentas` - Crear cuenta
-- `PUT /api/cuentas/{id}` - Actualizar cuenta
-- `PATCH /api/cuentas/{id}` - Actualizar parcialmente
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/cuentas` | List all accounts |
+| POST | `/api/cuentas` | Create new account |
+| GET | `/api/movimientos` | List transactions |
+| POST | `/api/movimientos` | Create transaction |
+| GET | `/api/reportes?fechaInicio={date}&fechaFin={date}&clienteId={id}` | Generate report |
 
-#### Ejemplo Request - Crear Cuenta
-
+#### Create Account Example
 ```json
 {
   "numeroCuenta": "585545",
@@ -189,240 +187,154 @@ docker exec -it postgres-cuenta psql -U admin -d cuentadb
 }
 ```
 
-#### Movimientos
+---
 
-- `GET /api/movimientos` - Listar todos los movimientos
-- `GET /api/movimientos/{id}` - Obtener movimiento por ID
-- `GET /api/movimientos/cuenta/{cuentaId}` - Movimientos por cuenta
-- `POST /api/movimientos` - Crear movimiento
-- `PUT /api/movimientos/{id}` - Actualizar movimiento
+## 🏛️ Architecture Patterns
 
-#### Ejemplo Request - Crear Movimiento
+### Implemented Patterns
 
-```json
-{
-  "numeroCuenta": "478758",
-  "tipoMovimiento": "Retiro",
-  "valor": 575.00
-}
-```
+- **Repository Pattern** - Data access abstraction
+- **DTO Pattern** - Data transfer objects
+- **Builder Pattern** - Complex object construction
+- **Strategy Pattern** - Transaction validation
+- **Observer Pattern** - Event-driven communication
+- **Factory Pattern** - Event creation
 
-**Nota:** Los valores negativos representan retiros automáticamente.
+### SOLID Principles
 
-#### Reportes
+✅ **Single Responsibility** - Each class has one job
+✅ **Open/Closed** - Extensible without modification
+✅ **Liskov Substitution** - Proper inheritance
+✅ **Interface Segregation** - Specific interfaces
+✅ **Dependency Inversion** - Depend on abstractions
 
-- `GET /api/reportes?fechaInicio=YYYY-MM-DD&fechaFin=YYYY-MM-DD&clienteId=CLI001`
+---
 
-#### Ejemplo Response - Reporte
+## 🧪 Testing
 
-```json
-{
-  "cliente": "Jose Lema",
-  "clienteId": "CLI001",
-  "fechaInicio": "2024-01-01",
-  "fechaFin": "2024-12-31",
-  "cuentas": [
-    {
-      "numeroCuenta": "478758",
-      "tipo": "Ahorros",
-      "saldoInicial": 2000.00,
-      "estado": true,
-      "movimientos": [
-        {
-          "fecha": "2024-02-10T10:30:00",
-          "tipoMovimiento": "Retiro",
-          "valor": -575.00,
-          "saldo": 1425.00
-        }
-      ],
-      "saldoDisponible": 1425.00
-    }
-  ]
-}
-```
-
-## 🧪 Pruebas
-
-### Pruebas Unitarias
-
+### Run Tests
 ```bash
-# Cliente Service
-cd cliente-service
+# Unit Tests
 mvn test
 
-# Cuenta Service
-cd cuenta-service
-mvn test
-```
-
-### Pruebas de Integración
-
-Las pruebas de integración se ejecutan con:
-
-```bash
+# Integration Tests
 mvn verify
-```
 
-### Cobertura de Código
-
-```bash
+# Coverage Report
 mvn jacoco:report
 ```
 
-Los reportes se generan en `target/site/jacoco/index.html`
+Coverage reports: `target/site/jacoco/index.html`
 
-## 📦 Importar Colección de Postman
+---
 
-1. Abrir Postman
-2. Ir a File > Import
-3. Seleccionar el archivo `Microservicios-Bancarios.postman_collection.json`
-4. Seleccionar el archivo `Microservicios-Bancarios.postman_environment.json`
+## 📦 Project Structure
+```
+banking-microservices/
+├── client-service/
+│   ├── src/main/java/
+│   │   ├── domain/          # Entities
+│   │   ├── application/     # Services
+│   │   ├── infrastructure/  # Controllers, Repos
+│   │   ├── dto/            # Data Transfer Objects
+│   │   └── messaging/      # RabbitMQ
+│   └── Dockerfile
+├── account-service/
+│   └── [Similar structure]
+├── docker-compose.yml
+└── BaseDatos.sql
+```
 
-La colección incluye todos los endpoints con ejemplos de requests.
+---
 
-## 🏛️ Patrones y Buenas Prácticas
+## 🔒 Security Features
 
-### Clean Architecture
+- ✅ BCrypt password encryption
+- ✅ Input validation
+- ✅ SQL injection prevention (JPA)
+- ✅ Secure exception handling
 
-- **Capa de Dominio:** Entidades y lógica de negocio
-- **Capa de Aplicación:** Casos de uso y servicios
-- **Capa de Infraestructura:** Repositorios, controladores, mensajería
-- **Capa de Presentación:** DTOs y mappers
+---
 
-### Patrones Implementados
+## 📈 Scalability Considerations
 
-- **Repository Pattern:** Abstracción de acceso a datos
-- **DTO Pattern:** Separación de modelos de dominio y presentación
-- **Builder Pattern:** Construcción de objetos complejos
-- **Strategy Pattern:** Validaciones y cálculos de movimientos
-- **Observer Pattern:** Comunicación asíncrona con RabbitMQ
-- **Factory Pattern:** Creación de eventos y mensajes
+### Current Implementation
 
-### Principios SOLID
+- Independent service scaling
+- Separate databases per service
+- Asynchronous communication
+- Health checks for monitoring
+- Database indexing
 
-- **Single Responsibility:** Cada clase tiene una única responsabilidad
-- **Open/Closed:** Extensible sin modificar código existente
-- **Liskov Substitution:** Herencia apropiada (Cliente hereda de Persona)
-- **Interface Segregation:** Interfaces específicas por función
-- **Dependency Inversion:** Dependencias basadas en abstracciones
+### Future Enhancements
 
-### Clean Code
+- Circuit Breaker (Resilience4j)
+- Service Discovery (Eureka)
+- API Gateway (Spring Cloud Gateway)
+- Distributed Tracing (Sleuth + Zipkin)
+- Distributed Cache (Redis)
 
-- Nombres descriptivos y significativos
-- Métodos pequeños y focalizados
-- Comentarios donde agregan valor
-- Manejo consistente de excepciones
-- Validaciones exhaustivas
-
-## 🔒 Seguridad
-
-- Contraseñas encriptadas con BCrypt
-- Validación de datos de entrada
-- Manejo seguro de excepciones
-- SQL Injection prevention con JPA
-
-## 📈 Escalabilidad y Resiliencia
-
-### Implementado
-
-- **Separación de servicios:** Escalado independiente
-- **Bases de datos separadas:** Sin acoplamiento de datos
-- **Mensajería asíncrona:** Desacoplamiento temporal
-- **Health checks:** Monitoreo de servicios
-- **Índices de BD:** Optimización de consultas
-
-### Considerado (No implementado en esta versión)
-
-- **Circuit Breaker:** (Resilience4j)
-- **Service Discovery:** (Eureka)
-- **API Gateway:** (Spring Cloud Gateway)
-- **Distributed Tracing:** (Sleuth + Zipkin)
-- **Cache distribuido:** (Redis)
-- **Rate Limiting**
-- **Load Balancing**
+---
 
 ## 🐛 Troubleshooting
 
-### Los servicios no inician
-
+### Services won't start
 ```bash
-# Verificar logs
-docker-compose logs -f cliente-service
-docker-compose logs -f cuenta-service
+# Check logs
+docker-compose logs -f client-service
+docker-compose logs -f account-service
 
-# Verificar estado de contenedores
+# Verify containers
 docker-compose ps
 ```
 
-### Error de conexión a base de datos
-
+### Database connection errors
 ```bash
-# Reiniciar servicios de BD
-docker-compose restart postgres-cliente postgres-cuenta
+# Restart databases
+docker-compose restart postgres-client postgres-account
 ```
 
-### RabbitMQ no está disponible
+---
 
-```bash
-# Verificar estado de RabbitMQ
-docker-compose logs rabbitmq
+## 📚 Additional Resources
 
-# Reiniciar RabbitMQ
-docker-compose restart rabbitmq
-```
+- [Postman Collection](Microservicios-Bancarios.postman_collection.json) - API testing
+- [Database Schema](BaseDatos.sql) - SQL initialization script
+- [Architecture Diagram](arquitectura.png) - System overview
 
-## 📁 Estructura del Proyecto
+---
 
-```
-microservicios-bancarios/
-├── cliente-service/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/banco/cliente/
-│   │   │   │   ├── domain/          # Entidades
-│   │   │   │   ├── application/     # Servicios
-│   │   │   │   ├── infrastructure/  # Repositorios, Controllers
-│   │   │   │   ├── dto/            # DTOs
-│   │   │   │   ├── mapper/         # Mappers
-│   │   │   │   ├── exception/      # Excepciones
-│   │   │   │   └── messaging/      # RabbitMQ
-│   │   │   └── resources/
-│   │   │       └── application.yml
-│   │   └── test/
-│   ├── Dockerfile
-│   └── pom.xml
-├── cuenta-service/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/banco/cuenta/
-│   │   │   │   ├── domain/
-│   │   │   │   ├── application/
-│   │   │   │   ├── infrastructure/
-│   │   │   │   ├── dto/
-│   │   │   │   ├── mapper/
-│   │   │   │   ├── exception/
-│   │   │   │   └── messaging/
-│   │   │   └── resources/
-│   │   │       └── application.yml
-│   │   └── test/
-│   ├── Dockerfile
-│   └── pom.xml
-├── docker-compose.yml
-├── BaseDatos.sql
-├── README.md
-└── Microservicios-Bancarios.postman_collection.json
-```
+## 👨‍💻 Author
 
-## 👥 Autor
+**Javier Vidal Numa Mendoza**
 
-Desarrollado como parte de una prueba técnica para demostrar habilidades en:
-- Arquitectura de Microservicios
-- Spring Boot
-- Docker
+Software Architect specializing in:
+- Event-Driven Architecture
+- Microservices
+- Cloud-Native Applications
 - Clean Architecture
-- Patrones de Diseño
-- Buenas Prácticas de Programación
 
-## 📝 Licencia
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin)](https://linkedin.com/in/ing-javier-vidal-numa-mendoza)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-black?logo=github)](https://github.com/javiernuma)
 
-Este proyecto es de uso educativo y de demostración técnica.
+---
+
+## 📄 License
+
+This project demonstrates software architecture patterns and best practices 
+for educational and portfolio purposes.
+
+---
+
+## 🌟 Highlights
+
+- ⚡ **Event-Driven** - Asynchronous communication
+- 🏗️ **Clean Architecture** - Maintainable codebase
+- 🐳 **Docker-first** - Easy deployment
+- ✅ **Well-tested** - Comprehensive test coverage
+- 📚 **Documented** - Clear documentation
+
+---
+
+**Built with ❤️ demonstrating enterprise-grade microservices architecture**
+```
